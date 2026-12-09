@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devika Beauty Studio</title>
+<meta name="claude:search" content="Single-page website and admin panel for a beauty salon and spa. Visitors browse services and prices, read about the team, contact the studio and book appointments; staff manage appointments, customers, services, staff and inventory. Pink and plum design with light and dark modes, like a salon booking site.">
+<meta name="description" content="Devika Beauty Studio: hair, skin, nails, makeup and spa services. See prices and book an appointment online.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#2a1533;--bg:#f7eff4;--card:#fff;--line:#e8d9e2;--muted:#6f5b79;--rose:#b94a76;--rose-d:#9a3760;--sage:#4f8a78;--amber:#c0892b;--red:#c0392b;--band:#efe0ea;--text:#2a1533;--foot:#2a1533;--side:#2a1533;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0e20;--card:#26142e;--line:#3d2848;--muted:#b9a5c4;--text:#f4e9f1;--band:#221229;--foot:#120817;--side:#120817;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a0e20;--card:#26142e;--line:#3d2848;--muted:#b9a5c4;--text:#f4e9f1;--band:#221229;--foot:#120817;--side:#120817;color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;font:16px/1.6 "DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+a{color:var(--rose)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+.sec{padding:56px 20px}.lead{font-size:18px;color:var(--muted);max-width:60ch}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+#hdr{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-size:26px;font-weight:700;text-decoration:none;color:var(--text);margin:0}
+#mnav{display:flex;align-items:center;gap:6px}
+#mnav a{text-decoration:none;color:var(--text);padding:8px 12px;border-radius:8px}
+#mnav a:hover{background:var(--band)}#mnav a.on{color:var(--rose);font-weight:700}
+#mnav a.cta{background:var(--rose);color:#fff;margin-left:6px}#mnav a.cta:hover{background:var(--rose-d)}
+.burger{display:none;font:inherit;background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn{display:inline-block;font:inherit;font-weight:500;background:var(--rose);color:#fff;border:0;border-radius:8px;padding:12px 22px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--rose-d)}.btn.alt{background:transparent;color:var(--text);border:1px solid var(--text)}.btn.sm{padding:7px 14px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.menu-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.menu-card h2{font-size:22px}.menu-card ul{list-style:none;margin:0 0 14px;padding:0}
+.menu-card li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.menu-card li b{color:var(--rose)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--text)}
+.cat:hover{border-color:var(--rose)}.cat b{display:block;font:700 20px Fraunces,serif}.cat span{color:var(--muted);font-size:14px}
+.band{background:var(--band);padding:48px 0}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}.three p{margin:0;color:var(--muted)}
+.cta-sec{text-align:center}.cta-sec p{color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.chips button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:6px 16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.group{margin-bottom:34px}.group h2{border-bottom:2px solid var(--rose);padding-bottom:6px;display:inline-block}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:6px 20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.item h3{margin:0;font-size:18px}.item p{margin:2px 0 0;color:var(--muted);font-size:14px;grid-column:1}
+.item .meta{color:var(--muted);font-size:14px}.item .price{font:700 22px Fraunces,serif;color:var(--rose)}
+.vals{padding-left:20px}.vals li{margin:8px 0}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.member i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--rose);color:#fff;font:700 20px Fraunces,serif;font-style:normal;margin-bottom:10px}
+.member b{display:block}.member span{color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.info div{padding:12px 0;border-bottom:1px solid var(--line)}.info dt{color:var(--muted);font-size:14px}.info dd{margin:0;font-weight:500}
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}.form h2{font-size:22px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+input.bad,select.bad{border-color:var(--red)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--red);min-height:1.4em;margin:0 0 8px;font-size:14px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.summary h3{margin-bottom:6px}.summary p{margin:4px 0;color:var(--muted)}.summary .price{font:700 28px Fraunces,serif;color:var(--rose)}
+.done{background:var(--card);border:1px solid var(--sage);border-radius:14px;padding:26px}.done h2{color:var(--sage)}.done dl{margin:0 0 16px}.done dt{color:var(--muted);font-size:14px}.done dd{margin:0 0 8px;font-weight:500}
+#ftr{background:var(--foot);color:#e8d6ee;padding:44px 0 20px;margin-top:20px}#ftr a{color:#e8d6ee}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:30px}#ftr h3{color:#fff;font-size:17px}#ftr p,#ftr ul{margin:0 0 6px;padding:0;list-style:none;font-size:14px;color:#cdb8d6}#ftr li{margin:4px 0}
+.fbot{border-top:1px solid #ffffff25;margin-top:28px;padding-top:16px;font-size:13px;color:#b9a5c4;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;transition:transform .25s}#toast.show{transform:translate(-50%,0)}
+@media(max-width:820px){.hero,.two,.fgrid{grid-template-columns:1fr}.burger{display:block}
+#mnav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line)}#mnav.open{display:flex}#mnav a.cta{margin:6px 0 0;text-align:center}
+.item{grid-template-columns:1fr auto}.item .meta{grid-column:1}.item .btn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#hdr{top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+body.adm-mode #hdr,body.adm-mode #ftr{display:none}
+/* admin panel (scoped) */
+#adm h1,#adm h2,#adm .brand{font-family:Fraunces,Georgia,serif;font-weight:700;margin:0}
+#adm .app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+#adm .side{background:var(--side);color:#f4e9f1;padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+#adm .brand{font-size:26px}
+#adm .brand small{display:block;font:12px "DM Sans";color:#b09bbb;margin-top:2px}
+#adm nav{display:flex;flex-direction:column;gap:4px}
+#adm nav a{color:#d9c6e0;text-decoration:none;padding:10px 12px;border-radius:8px}
+#adm nav a:hover{background:#ffffff14}
+#adm nav a.on{background:var(--rose);color:#fff}
+#adm .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+#adm main{padding:24px 28px;min-width:0}
+#adm .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+#adm .top h1{font-size:30px;flex:1}
+#adm .top-actions{display:flex;gap:10px}
+#adm .menu{display:none}
+#adm input,#adm select,#adm textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);width:100%}
+#adm .top-actions input{width:200px}
+#adm :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+#adm .btn,#adm .ghost,#adm .menu{font:inherit;font-weight:500;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+#adm .btn{background:var(--rose);color:#fff}
+#adm .btn:hover{background:var(--rose-d)}
+#adm .ghost,#adm .menu{background:transparent;border:1px solid var(--line);color:inherit}
+#adm .side .ghost{border-color:#ffffff30}
+#adm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+#adm .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#adm .stat b{display:block;font:700 28px Fraunces,serif;color:var(--rose)}
+#adm .stat span{color:var(--muted)}
+#adm .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+#adm .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+#adm .card h2{font-size:19px;margin-bottom:12px}
+#adm .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#adm table{width:100%;border-collapse:collapse}
+#adm th,#adm td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+#adm th{font-weight:500;color:var(--muted);font-size:13px}
+#adm tr:last-child td{border:0}
+#adm td.act{text-align:right}
+#adm td.act button{background:none;border:0;color:var(--rose);cursor:pointer;font:inherit;padding:2px 6px}
+#adm td.act button.del{color:var(--red)}
+#adm .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:500;background:#b94a7622;color:var(--rose)}
+#adm .tag.Completed,#adm .tag.ok{background:#4f8a7826;color:var(--sage)}
+#adm .tag.Cancelled,#adm .tag.low{background:#c0392b22;color:var(--red)}
+#adm .bar{display:flex;align-items:center;gap:10px;margin:8px 0}
+#adm .bar i{display:block;height:10px;border-radius:5px;background:var(--rose)}
+#adm .bar span{min-width:110px}
+#adm .empty{padding:36px;text-align:center;color:var(--muted)}
+#adm ul.plain{list-style:none;padding:0;margin:0}
+#adm ul.plain li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+#adm dialog{border:0;border-radius:14px;padding:24px;width:min(460px,92vw);background:var(--card);color:var(--text)}
+#adm dialog::backdrop{background:#2a153399}
+#adm label{display:block;margin:10px 0 4px;font-weight:500;font-size:13px}
+#adm .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+@media(max-width:820px){#adm .app{grid-template-columns:1fr}#adm .side{position:fixed;z-index:5;left:0;width:230px;transform:translateX(-100%);transition:transform .25s}#adm .side.open{transform:none}#adm .menu{display:block}#adm main{padding:16px}#adm .top-actions{width:100%}#adm .top-actions input{flex:1;width:auto}}
+</style>
+</head>
+<body>
+<header id="hdr"></header>
+<main id="pub">
+<div data-v="home">
+<section class="hero wrap">
+  <div><h1>Hair, skin and nails, looked after properly.</h1>
+  <p class="lead">A calm studio with trained stylists, honest prices and no surprises at the till. Pick a service, choose a time, and we will have you booked in under a minute.</p>
+  <div class="row"><a class="btn" href="appointment.html">Book appointment</a><a class="btn alt" href="services.html">See all prices</a></div></div>
+  <aside class="menu-card" aria-label="Popular services and prices"><h2>Popular right now</h2><ul id="menuCard"></ul><a href="services.html">Full price list</a></aside>
+</section>
+<section class="wrap sec"><h2>What we offer</h2><div class="cats" id="cats"></div></section>
+<section class="band"><div class="wrap three">
+  <div><h3>Trained, named stylists</h3><p>Every service is done by a qualified specialist. You will know who is looking after you before you arrive.</p></div>
+  <div><h3>Prices shown up front</h3><p>The price you see on the list is the price you pay. Add-ons are always discussed first.</p></div>
+  <div><h3>Clean, calm space</h3><p>Tools are sterilised between clients and every chair is reset before you sit down.</p></div></div></section>
+<section class="wrap sec cta-sec"><h2>Ready for your visit?</h2><p>Choose a service and a time that suits you.</p><a class="btn" href="appointment.html">Book appointment</a></section>
+</div>
+<div data-v="services">
+<section class="wrap sec"><h1>Services and prices</h1><p class="lead">Every price includes consultation. Durations are approximate and depend on hair length and condition.</p>
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div><div id="list"></div></section>
+</div>
+<div data-v="about">
+<section class="wrap sec narrow"><h1>About Devika</h1>
+<p class="lead">Devika started as a two-chair studio with one idea: beauty services should feel unhurried and the price should never be a surprise.</p>
+<p>Today our team looks after hair, skin, nails, makeup and spa treatments under one roof. We use professional-grade products, keep appointment slots generous, and talk through what you want before we begin.</p>
+<h2>What we stand for</h2>
+<ul class="vals"><li><b>Listen first.</b> Every visit starts with a short consultation.</li><li><b>Fair pricing.</b> A clear list, with no hidden extras.</li><li><b>Hygiene.</b> Sterilised tools and fresh linen for every client.</li><li><b>Skill.</b> Regular training so our techniques stay current.</li></ul></section>
+<section class="band"><div class="wrap"><h2>Meet the team</h2><div class="team" id="team"></div></div></section>
+<section class="wrap sec cta-sec"><h2>Come and say hello</h2><a class="btn" href="appointment.html">Book appointment</a></section>
+</div>
+<div data-v="contact">
+<section class="wrap sec two"><div><h1>Contact us</h1><p class="lead">Call, email or drop in. We reply to messages within one working day.</p>
+<dl class="info" id="info"></dl></div>
+<form id="cform" class="form"><h2>Send a message</h2>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Phone or email<input name="contact" required></label>
+<label>Message<textarea name="msg" rows="5" required></textarea></label>
+<button class="btn" type="submit">Send message</button></form></section>
+</div>
+<div data-v="appointment">
+<section class="wrap sec two"><div><h1>Book an appointment</h1><p class="lead">Choose your service and a time. We will confirm your slot on the screen straight away.</p>
+<div class="summary" id="summary" aria-live="polite"></div></div>
+<div><form id="aform" class="form" novalidate>
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Phone number<input name="phone" type="tel" required autocomplete="tel" placeholder="10-digit mobile number"></label>
+<label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+<label>Service<select name="serviceId" id="svc" required></select></label>
+<label>Preferred stylist<select name="staffId" id="stf"></select></label>
+<div class="pair"><label>Date<input name="date" id="dt" type="date" required></label><label>Time<select name="time" id="tm" required></select></label></div>
+<label>Notes (optional)<textarea name="notes" rows="3" placeholder="Allergies, reference photos, anything we should know"></textarea></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Confirm appointment</button></form>
+<div class="done" id="done" hidden></div></div></section>
+</div>
+</main>
+<footer id="ftr"></footer>
+<div id="adm" hidden>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">Devika<small>Beauty management</small></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <a class="ghost" href="#home" style="text-align:center;text-decoration:none;padding:9px">View website</a>
+      <button class="ghost" id="exportBtn">Export data</button>
+      <button class="ghost" id="resetBtn">Reset demo data</button>
+    </div>
+  </aside>
+  <main>
+    <header class="top">
+      <button class="menu" id="menuBtn" aria-label="Toggle menu">Menu</button>
+      <h1 id="title"></h1>
+      <div class="top-actions"><input type="search" id="search" placeholder="Search"><button class="btn" id="addBtn">Add new</button></div>
+    </header>
+    <section id="view"></section>
+  </main>
+</div>
+<dialog id="modal"><form id="form" method="dialog"><h2 id="mTitle"></h2><div id="fields"></div>
+  <div class="actions"><button type="button" class="ghost" id="cancel">Cancel</button><button class="btn" type="submit">Save</button></div></form></dialog>
+
+<dialog id="cdlg"><div><p id="cmsg"></p><textarea id="cjson" rows="9" hidden readonly></textarea></div><div class="actions"><button type="button" class="ghost" id="cno">Cancel</button><button type="button" class="btn" id="cyes">Confirm</button></div></dialog>
+</div>
+<div id="toast" role="status"></div>
+<script>
+window.BMS = (() => {
+const KEY = 'bms_v1';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => '₹' + Number(v || 0).toLocaleString('en-IN');
+const today = (d = 0) => { const t = new Date(); t.setDate(t.getDate() + d); return t.toISOString().slice(0, 10); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+// Edit your business details here. They appear in the header, footer and contact page.
+const biz = { name:'Devika', tag:'Beauty studio', phone:'+91 98765 00000', email:'hello@lumiere.example', address:'12 Rose Lane, Indiranagar, Bengaluru 560038', hours:[['Monday to Saturday','10:00 am – 8:00 pm'],['Sunday','11:00 am – 6:00 pm']], slots:['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'] };
+const desc = {s1:'Consultation, wash, precision cut and blow-dry finish.',s2:'Global colour, highlights or root touch-up with ammonia-free colour.',s3:'Smoothing treatment that tames frizz for up to four months.',s4:'Deep cleanse, exfoliation, massage and a hydrating mask.',s5:'Brightening facial that lifts tan and evens skin tone.',s6:'Shaping, cuticle care, hand massage and polish.',s7:'Foot soak, scrub, callus care, massage and polish.',s8:'Full bridal look with trial consultation, HD finish and draping help.',s9:'Event-ready makeup with lashes and a long-wear finish.',s10:'Aromatherapy oil massage to release tension and restore energy.',s11:'Quick, precise shaping for brows and upper lip.',s12:'Smooth, long-lasting hair removal with gentle wax.'};
+const seed = () => ({
+  services: [
+    ['s1','Haircut & Styling','Hair',600,45],['s2','Hair Colour','Hair',2500,120],['s3','Keratin Treatment','Hair',4500,150],
+    ['s4','Classic Facial','Skin',1200,60],['s5','De-tan Facial','Skin',1800,60],['s6','Manicure','Nails',700,40],
+    ['s7','Pedicure','Nails',900,50],['s8','Bridal Makeup','Makeup',9000,180],['s9','Party Makeup','Makeup',3500,75],
+    ['s10','Full Body Massage','Spa',2800,60],['s11','Threading','Grooming',100,15],['s12','Waxing (Full Arms)','Grooming',450,30]
+  ].map(([id,name,category,price,duration]) => ({id,name,category,price,duration})),
+  staff: [['t1','Priya Sharma','Senior Stylist','98765 43210'],['t2','Ananya Rao','Makeup Artist','98765 43211'],
+    ['t3','Meera Nair','Skin Therapist','98765 43212'],['t4','Kabir Singh','Hair Colourist','98765 43213'],['t5','Sana Khan','Nail Technician','98765 43214']
+  ].map(([id,name,role,phone]) => ({id,name,role,phone})),
+  customers: [['c1','Riya Patel','98111 22233','riya@example.com','Prefers evening slots'],['c2','Neha Verma','98222 33344','neha@example.com','Sensitive skin'],
+    ['c3','Aisha Ali','98333 44455','aisha@example.com','Regular: monthly facial'],['c4','Pooja Menon','98444 55566','pooja@example.com',''],
+    ['c5','Divya Iyer','98555 66677','divya@example.com','Bridal booking in January']
+  ].map(([id,name,phone,email,notes]) => ({id,name,phone,email,notes})),
+  appointments: [['a1','c1','s1','t1',-2,'11:00','Completed'],['a2','c2','s4','t3',-1,'15:00','Completed'],['a3','c3','s6','t5',0,'10:30','Booked'],
+    ['a4','c4','s2','t4',0,'13:00','Booked'],['a5','c5','s9','t2',1,'17:00','Booked'],['a6','c1','s10','t3',2,'12:00','Booked'],['a7','c2','s7','t5',-3,'16:00','Cancelled']
+  ].map(([id,customerId,serviceId,staffId,d,time,status]) => ({id,customerId,serviceId,staffId,date:today(d),time,status})),
+  inventory: [['i1','Argan Hair Serum',12,850],['i2','Vitamin C Face Serum',4,1200],['i3','Gel Nail Polish Set',9,950],
+    ['i4','Hair Colour Cream',3,620],['i5','Massage Oil (500ml)',7,780],['i6','Wax Cartridges',15,150]
+  ].map(([id,name,qty,price]) => ({id,name,qty,price}))
+});
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { return seed(); } };
+const save = db => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
+return { KEY, esc, money, today, uid, seed, load, save, biz, desc };
+})();
+
+(() => {
+const KEY = 'bms_v1';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = v => '₹' + Number(v || 0).toLocaleString('en-IN');
+const today = (d = 0) => { const t = new Date(); t.setDate(t.getDate() + d); return t.toISOString().slice(0, 10); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+const { seed } = BMS;
+let db = BMS.load();
+const save = () => BMS.save(db);
+const nameOf = (c, id) => (db[c].find(x => x.id === id) || {}).name || '—';
+const opts = c => () => db[c].map(x => [x.id, x.name]);
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); };
+
+const cd = $('#cdlg');
+const ask = (msg, yes, label = 'Confirm', json) => { $('#cmsg').textContent = msg; const t = $('#cjson'); t.hidden = json === undefined; t.value = json || ''; $('#cyes').textContent = label; $('#cyes').onclick = () => { cd.close(); yes(); }; $('#cno').onclick = () => cd.close(); cd.showModal(); if (json !== undefined) t.select(); };
+const cfg = {
+  appointments: { title: 'Appointments',
+    cols: [['date','Date'],['time','Time'],['customerId','Customer',v=>nameOf('customers',v)],['serviceId','Service',v=>nameOf('services',v)],
+      ['staffId','Staff',v=>nameOf('staff',v)],['serviceId','Amount',(v)=>money((db.services.find(s=>s.id===v)||{}).price)],['status','Status',v=>`<span class="tag ${v}">${v}</span>`]],
+    fields: [{k:'customerId',l:'Customer',t:'select',o:opts('customers')},{k:'serviceId',l:'Service',t:'select',o:opts('services')},
+      {k:'staffId',l:'Staff member',t:'select',o:opts('staff')},{k:'date',l:'Date',t:'date'},{k:'time',l:'Time',t:'time'},
+      {k:'status',l:'Status',t:'select',o:()=>['Booked','Completed','Cancelled'].map(x=>[x,x])}], sort: (a,b)=>(a.date+a.time).localeCompare(b.date+b.time) },
+  customers: { title: 'Customers', cols: [['name','Name'],['phone','Phone'],['email','Email'],['notes','Notes']],
+    fields: [{k:'name',l:'Full name',t:'text'},{k:'phone',l:'Phone',t:'tel'},{k:'email',l:'Email',t:'email',opt:1},{k:'notes',l:'Notes',t:'textarea',opt:1}] },
+  services: { title: 'Services', cols: [['name','Service'],['category','Category'],['price','Price',money],['duration','Duration',v=>v+' min']],
+    fields: [{k:'name',l:'Service name',t:'text'},{k:'category',l:'Category',t:'text'},{k:'price',l:'Price (₹)',t:'number'},{k:'duration',l:'Duration (minutes)',t:'number'}] },
+  staff: { title: 'Staff', cols: [['name','Name'],['role','Role'],['phone','Phone']],
+    fields: [{k:'name',l:'Full name',t:'text'},{k:'role',l:'Role',t:'text'},{k:'phone',l:'Phone',t:'tel'}] },
+  inventory: { title: 'Inventory', cols: [['name','Product'],['qty','In stock',v=>`<span class="tag ${v<5?'low':'ok'}">${v<5?'Low · ':''}${v}</span>`],['price','Unit price',money]],
+    fields: [{k:'name',l:'Product name',t:'text'},{k:'qty',l:'Quantity in stock',t:'number'},{k:'price',l:'Unit price (₹)',t:'number'}] }
+};
+const pages = ['dashboard', ...Object.keys(cfg)];
+const label = p => p === 'dashboard' ? 'Dashboard' : cfg[p].title;
+let page = 'dashboard', editing = null;
+
+function dashboard() {
+  const done = db.appointments.filter(a => a.status === 'Completed');
+  const price = a => (db.services.find(s => s.id === a.serviceId) || {}).price || 0;
+  const revenue = done.reduce((s, a) => s + price(a), 0);
+  const todays = db.appointments.filter(a => a.date === today() && a.status === 'Booked').sort((a,b)=>a.time.localeCompare(b.time));
+  const low = db.inventory.filter(i => i.qty < 5);
+  const by = {}; done.forEach(a => by[nameOf('services', a.serviceId)] = (by[nameOf('services', a.serviceId)] || 0) + price(a));
+  const rows = Object.entries(by).sort((a,b)=>b[1]-a[1]), max = rows[0] ? rows[0][1] : 1;
+  const stat = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+  return `<div class="stats">${stat(todays.length,'Appointments today')}${stat(money(revenue),'Revenue (completed)')}${stat(db.customers.length,'Customers')}${stat(low.length,'Low-stock items')}</div>
+  <div class="grid2">
+   <div class="card"><h2>Today’s schedule</h2>${todays.length ? `<ul class="plain">${todays.map(a=>`<li><span>${esc(a.time)} · ${esc(nameOf('customers',a.customerId))}</span><span>${esc(nameOf('services',a.serviceId))}</span></li>`).join('')}</ul>` : '<div class="empty">No bookings today. Add one from Appointments.</div>'}</div>
+   <div class="card"><h2>Revenue by service</h2>${rows.length ? rows.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${Math.max(6,v/max*100)}%"></i><b>${money(v)}</b></div>`).join('') : '<div class="empty">Complete an appointment to see revenue.</div>'}</div>
+   <div class="card"><h2>Restock soon</h2>${low.length ? `<ul class="plain">${low.map(i=>`<li><span>${esc(i.name)}</span><span class="tag low">${i.qty} left</span></li>`).join('')}</ul>` : '<div class="empty">All products are well stocked.</div>'}</div>
+   <div class="card"><h2>Recent invoices</h2>${done.length ? `<ul class="plain">${done.slice(-5).reverse().map(a=>`<li><span>${esc(nameOf('customers',a.customerId))} · ${esc(a.date)}</span><b>${money(price(a))}</b></li>`).join('')}</ul>` : '<div class="empty">No completed appointments yet.</div>'}</div>
+  </div>`;
+}
+
+function table(p) {
+  const c = cfg[p], q = $('#search').value.trim().toLowerCase();
+  let rows = [...db[p]]; if (c.sort) rows.sort(c.sort);
+  if (q) rows = rows.filter(r => Object.values(r).concat(c.cols.map(([k,,f]) => f ? String(f(r[k], r)).replace(/<[^>]+>/g,'') : '')).join(' ').toLowerCase().includes(q));
+  if (!rows.length) return `<div class="tbl"><div class="empty">${q ? 'No matches. Try a different search.' : `Nothing here yet. Select “Add new” to create your first ${c.title.toLowerCase().replace(/s$/,'')}.`}</div></div>`;
+  return `<div class="tbl"><table><thead><tr>${c.cols.map(x=>`<th>${x[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(r =>
+    `<tr>${c.cols.map(([k,,f]) => `<td>${f ? f(r[k], r) : esc(r[k])}</td>`).join('')}<td class="act"><button data-e="${r.id}">Edit</button><button class="del" data-d="${r.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function render() {
+  const h = location.hash.slice(1); page = h.startsWith('admin-') && pages.includes(h.slice(6)) ? h.slice(6) : 'dashboard';
+  $('#title').textContent = label(page);
+  $('#nav').innerHTML = pages.map(p => `<a href="${p==='dashboard'?'#admin':'#admin-'+p}" class="${p===page?'on':''}">${label(p)}</a>`).join('');
+  const dash = page === 'dashboard';
+  $('#addBtn').style.display = $('#search').style.display = dash ? 'none' : '';
+  $('#view').innerHTML = dash ? dashboard() : table(page);
+  $('#side').classList.remove('open');
+}
+
+function openForm(id) {
+  const c = cfg[page]; editing = id; const rec = id ? db[page].find(r => r.id === id) : {};
+  $('#mTitle').textContent = (id ? 'Edit ' : 'Add ') + c.title.toLowerCase().replace(/s$/, '');
+  $('#fields').innerHTML = c.fields.map(f => {
+    const v = rec[f.k] ?? (f.k === 'date' ? today() : ''), r = f.opt ? '' : 'required';
+    const input = f.t === 'select' ? `<select name="${f.k}" ${r}>${f.o().map(([val,n]) => `<option value="${esc(val)}" ${val===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`
+      : f.t === 'textarea' ? `<textarea name="${f.k}" rows="3">${esc(v)}</textarea>`
+      : `<input name="${f.k}" type="${f.t}" value="${esc(v)}" ${f.t==='number'?'min="0"':''} ${r}>`;
+    return `<label>${f.l}${input}</label>`;
+  }).join('');
+  $('#modal').showModal();
+}
+
+$('#form').addEventListener('submit', e => {
+  const c = cfg[page], data = Object.fromEntries(new FormData(e.target));
+  c.fields.forEach(f => { if (f.t === 'number') data[f.k] = Number(data[f.k]); });
+  if (editing) Object.assign(db[page].find(r => r.id === editing), data); else db[page].push({ id: uid(), ...data });
+  save(); render(); toast(editing ? 'Changes saved' : 'Added successfully');
+});
+$('#cancel').onclick = () => $('#modal').close();
+$('#addBtn').onclick = () => openForm(null);
+$('#search').oninput = () => render();
+$('#view').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.e) openForm(b.dataset.e);
+  if (b.dataset.d) ask('Delete this record? This cannot be undone.', () => { db[page] = db[page].filter(r => r.id !== b.dataset.d); save(); render(); toast('Deleted'); }, 'Delete');
+});
+$('#menuBtn').onclick = () => $('#side').classList.toggle('open');
+$('#resetBtn').onclick = () => ask('Replace all data with the demo data?', () => { db = seed(); save(); render(); toast('Demo data restored'); }, 'Reset');
+$('#exportBtn').onclick = () => ask('Copy your data and keep it in a .json file.', () => { try { navigator.clipboard.writeText($('#cjson').value).then(() => toast('Copied'), () => {}); } catch {} }, 'Copy', JSON.stringify(db, null, 2));
+window.admRender = render;
+})();
+
+(() => {
+const { load, save, money, esc, today, uid, biz, desc } = BMS;
+const $ = s => document.querySelector(s);
+let page = 'home', preSvc = null, preCat = null;
+const views = ['home','services','about','contact','appointment'];
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); };
+
+// Shared header and footer
+const links = [['#home','Home','home'],['#services','Services','services'],['#about','About','about'],['#contact','Contact','contact']];
+const chrome = () => {
+$('#hdr').innerHTML = `<div class="wrap hbar"><a class="logo" href="#home">${esc(biz.name)}</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <nav id="mnav" aria-label="Main">${links.map(([h,l,k]) => `<a href="${h}" class="${k===page?'on':''}" ${k===page?'aria-current="page"':''}>${l}</a>`).join('')}<a class="cta" href="#appointment">Book appointment</a></nav></div>`;
+$('#burger').onclick = e => { const o = $('#mnav').classList.toggle('open'); e.target.setAttribute('aria-expanded', o); };
+};
+$('#ftr').innerHTML = `<div class="wrap"><div class="fgrid">
+  <div><h3>${esc(biz.name)} ${esc(biz.tag)}</h3><p>Hair, skin, nails, makeup and spa care with clear prices and trained stylists.</p></div>
+  <div><h3>Explore</h3><ul>${links.map(([h,l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="#appointment">Book appointment</a></li></ul></div>
+  <div><h3>Visit us</h3><p>${esc(biz.address)}</p><p><a href="tel:${biz.phone.replace(/\s/g,'')}">${esc(biz.phone)}</a><br><a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></p>${biz.hours.map(([d,h]) => `<p>${esc(d)}: ${esc(h)}</p>`).join('')}</div></div>
+  <div class="fbot"><span>© ${new Date().getFullYear()} ${esc(biz.name)} ${esc(biz.tag)}. All rights reserved.</span><a href="#admin">Staff login</a></div></div>`;
+
+let db, cats;
+const fresh = () => { db = load(); cats = [...new Set(db.services.map(s => s.category))]; };
+document.addEventListener('click', e => { const l = e.target.closest('[data-svc],[data-cat]'); if (l) { preSvc = l.dataset.svc || null; preCat = l.dataset.cat || null; } });
+
+const R = {
+  home() {
+    const top = ['s1','s4','s6','s8','s10','s2'].map(id => db.services.find(s => s.id === id)).filter(Boolean);
+    $('#menuCard').innerHTML = top.map(s => `<li><span>${esc(s.name)}</span><b>${money(s.price)}</b></li>`).join('');
+    $('#cats').innerHTML = cats.map(c => { const l = db.services.filter(s => s.category === c);
+      return `<a class="cat" href="#services" data-cat="${esc(c)}"><b>${esc(c)}</b><span>${l.length} service${l.length>1?'s':''} · from ${money(Math.min(...l.map(s => s.price)))}</span></a>`; }).join('');
+  },
+  services() {
+    let cur = preCat; preCat = null;
+    if (!cats.includes(cur)) cur = 'All';
+    const draw = () => {
+      $('#chips').innerHTML = ['All', ...cats].map(c => `<button aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+      $('#list').innerHTML = cats.filter(c => cur === 'All' || c === cur).map(c => `<div class="group"><h2>${esc(c)}</h2>${db.services.filter(s => s.category === c).map(s =>
+        `<div class="item"><div><h3>${esc(s.name)}</h3></div><span class="meta">${s.duration} min</span><span class="price">${money(s.price)}</span>
+         <p>${esc(desc[s.id] || '')}</p><a class="btn sm" href="#appointment" data-svc="${s.id}">Book this</a></div>`).join('')}</div>`).join('');
+    };
+    $('#chips').onclick = e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; draw(); } };
+    draw();
+  },
+  about() {
+    $('#team').innerHTML = db.staff.map(s => `<div class="member"><i>${esc(s.name[0])}</i><b>${esc(s.name)}</b><span>${esc(s.role)}</span></div>`).join('');
+  },
+  contact() {
+    $('#info').innerHTML = [['Address',biz.address],['Phone',`<a href="tel:${biz.phone.replace(/\s/g,'')}">${esc(biz.phone)}</a>`],['Email',`<a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a>`],
+      ...biz.hours.map(([d,h]) => ['Hours: ' + d, h])].map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${k==='Phone'||k==='Email'?v:esc(v)}</dd></div>`).join('');
+    $('#cform').onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+      location.href = `mailto:${biz.email}?subject=${encodeURIComponent('Message from ' + d.name)}&body=${encodeURIComponent(d.msg + '\n\nReply to: ' + d.contact)}`;
+      toast('Opening your email app'); };
+  },
+  appointment() {
+    const f = $('#aform'), svc = $('#svc'), q = preSvc;
+    f.hidden = false; $('#done').hidden = true; f.reset(); $('#err').textContent = '';
+    svc.innerHTML = cats.map(c => `<optgroup label="${esc(c)}">${db.services.filter(s => s.category === c).map(s => `<option value="${s.id}">${esc(s.name)} · ${money(s.price)}</option>`).join('')}</optgroup>`).join('');
+    if (q && db.services.some(s => s.id === q)) { svc.value = q; } preSvc = null;
+    $('#stf').innerHTML = '<option value="any">Any available stylist</option>' + db.staff.map(s => `<option value="${s.id}">${esc(s.name)} (${esc(s.role)})</option>`).join('');
+    $('#tm').innerHTML = biz.slots.map(t => `<option>${t}</option>`).join('');
+    const dt = $('#dt'); dt.min = dt.value = today();
+    const sum = () => { const s = db.services.find(x => x.id === svc.value); if (!s) return;
+      $('#summary').innerHTML = `<h3>${esc(s.name)}</h3><p>${esc(desc[s.id] || s.category)}</p><p>${s.duration} minutes</p><div class="price">${money(s.price)}</div><p>Pay at the studio after your service.</p>`; };
+    svc.onchange = sum; sum();
+    f.onsubmit = e => {
+      e.preventDefault(); const err = $('#err'); err.textContent = '';
+      const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('.bad').forEach(x => x.classList.remove('bad'));
+      const digits = d.phone.replace(/\D/g, '');
+      const fail = (m, n) => { err.textContent = m; f[n].classList.add('bad'); f[n].focus(); };
+      if (!d.name.trim()) return fail('Enter your full name.', 'name');
+      if (digits.length < 10) return fail('Enter a valid phone number with at least 10 digits.', 'phone');
+      if (d.date < today()) return fail('Choose today or a future date.', 'date');
+      const cur = load(), busy = id => cur.appointments.some(a => a.staffId === id && a.date === d.date && a.time === d.time && a.status === 'Booked');
+      let staffId = d.staffId;
+      if (staffId === 'any') { const free = cur.staff.find(s => !busy(s.id)); if (!free) return fail('That time is fully booked. Please pick another time.', 'time'); staffId = free.id; }
+      else if (busy(staffId)) return fail('That stylist is booked at this time. Choose another time or stylist.', 'time');
+      let c = cur.customers.find(x => x.phone.replace(/\D/g, '') === digits);
+      if (!c) { c = { id: uid(), name: d.name.trim(), phone: d.phone, email: d.email, notes: d.notes }; cur.customers.push(c); }
+      else if (d.notes) c.notes = (c.notes ? c.notes + '; ' : '') + d.notes;
+      cur.appointments.push({ id: uid(), customerId: c.id, serviceId: d.serviceId, staffId, date: d.date, time: d.time, status: 'Booked' });
+      save(cur);
+      const s = cur.services.find(x => x.id === d.serviceId), st = cur.staff.find(x => x.id === staffId);
+      f.hidden = true; const done = $('#done'); done.hidden = false;
+      done.innerHTML = `<h2>You are booked, ${esc(d.name.split(' ')[0])}</h2><dl><dt>Service</dt><dd>${esc(s.name)} (${money(s.price)})</dd><dt>When</dt><dd>${esc(d.date)} at ${esc(d.time)}</dd><dt>Stylist</dt><dd>${esc(st.name)}</dd></dl>
+        <p>Need to change this? Call us on ${esc(biz.phone)}.</p><button class="btn" type="button" id="again">Book another</button>`;
+      $('#again').onclick = () => R.appointment();
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+  }
+};
+const titles = { home:'Home', services:'Services and prices', about:'About us', contact:'Contact', appointment:'Book an appointment' };
+const route = () => {
+  const h = location.hash.slice(1) || 'home', adm = h === 'admin' || h.startsWith('admin-');
+  document.body.classList.toggle('adm-mode', adm); $('#adm').hidden = !adm; $('#pub').hidden = adm;
+  if (adm) { document.title = 'Admin · Beauty Management System'; window.admRender(); }
+  else { page = views.includes(h) ? h : 'home'; fresh(); chrome(); document.title = titles[page] + ' · Devika Beauty Studio';
+    document.querySelectorAll('[data-v]').forEach(v => v.hidden = v.dataset.v !== page); R[page](); }
+  window.scrollTo(0, 0);
+};
+addEventListener('hashchange', route); route();
+})();
+
+</script>
+</body>
+</html>
